@@ -1,0 +1,6 @@
+name: GodEvent
+version: 0.0.1
+main: fr.lightrex.godevent.GodEventPlugin
+api-version: '1.21'
+author: lightrex
+description: Serveur minecraft ou l'on est dans une ville est ou ce deroule une compétition pour devenir un dieux aléatoire
