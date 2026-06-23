@@ -15,12 +15,6 @@ public class MiningListener implements Listener {
     	this.scoreManager = scoreManager;
     }
 
-    // TODO 1 : crée un constructeur qui prend un ScoreManager en paramètre
-    // et l'assigne à l'attribut scoreManager.
-    // Indice : public MiningListener(ScoreManager scoreManager) { ... }
-    // Attention au piège classique du "this" quand le nom du paramètre
-    // est identique au nom de l'attribut !
-
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {

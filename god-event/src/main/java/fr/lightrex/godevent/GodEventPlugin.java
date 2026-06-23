@@ -14,12 +14,9 @@ public class GodEventPlugin extends JavaPlugin {
        
         scoreManager = new ScoreManager();
         
-        // TODO 3 : enregistre ton MiningListener auprès du serveur.
-        // Indice : getServer().getPluginManager() te donne accès à une méthode
-        // registerEvents(Listener listener, Plugin plugin)
-        // Il te faut créer un "new MiningListener(...)" en lui passant ton scoreManager,
-        // et passer "this" comme second argument (this = "ce plugin")
         getServer().getPluginManager().registerEvents(new MiningListener(scoreManager), this);
+        
+        getServer().getPluginManager().registerEvents(new KillListener(scoreManager), this);
     }
 
     @Override
