@@ -6,6 +6,7 @@ public class GodEventPlugin extends JavaPlugin {
 
 
 	private ScoreManager scoreManager;
+	private EventManager eventManager;
 	
     @Override
     public void onEnable() {
@@ -17,6 +18,8 @@ public class GodEventPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MiningListener(scoreManager), this);
         
         getServer().getPluginManager().registerEvents(new KillListener(scoreManager), this);
+        
+        eventManager = new EventManager(scoreManager);
     }
 
     @Override
