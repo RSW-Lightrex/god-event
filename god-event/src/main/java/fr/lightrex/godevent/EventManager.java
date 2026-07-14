@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 public class EventManager {
@@ -11,6 +13,7 @@ public class EventManager {
     private ScoreManager scoreManager;
     private List<Dieu> dieuxDisponibles;
     private Dieu dieuActuel;
+	
     
     
     
@@ -21,13 +24,28 @@ public class EventManager {
     	dieuxDisponibles.add(new Hades());
     	
     }
-
-    public void terminerEvenement(Player gagnant) {
-        int index = new Random().nextInt(dieuxDisponibles.size());
-
-        dieuActuel = dieuxDisponibles.get(index);
+    
+    public void terminerEvenement() {
         
+    	UUID meilleureUUID = scoreManager.getUUIDMeilleurScore();
+    	
+    	if (meilleureUUID == null) {
+    		return;
+    	}
+        
+    	Player gagnant = Bukkit.getPlayer(meilleureUUID);
+    	
+        
+        if (gagnant == null ) {
+        	return;
+        }
+        
+    	 int index = new Random().nextInt(dieuxDisponibles.size());
 
-        dieuActuel.appliquerPouvoirs(gagnant);
+         dieuActuel = dieuxDisponibles.get(index);
+         
+
+         dieuActuel.appliquerPouvoirs(gagnant);
     }
+
 }

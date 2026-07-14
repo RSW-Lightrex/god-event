@@ -17,4 +17,19 @@ public class ScoreManager {
     public int getScore(UUID joueur) {
     	return scores.getOrDefault(joueur, 0);
     }
+    
+    public UUID getUUIDMeilleurScore() {
+        UUID meilleureUUID = null;
+        int meilleurScore = 0;
+        
+        for (Map.Entry<UUID, Integer> entry : scores.entrySet()) {
+        	if (entry.getValue() > meilleurScore) {
+        		meilleurScore = entry.getValue();
+        		meilleureUUID = entry.getKey();
+        	}
+        }
+        
+        return meilleureUUID;
+    }; 
+    	
 }
