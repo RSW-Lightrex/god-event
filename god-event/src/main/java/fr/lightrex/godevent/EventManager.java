@@ -47,6 +47,8 @@ public class EventManager {
          
 
          dieuActuel.appliquerPouvoirs(gagnant);
+         
+         scoreManager.resetScores();
     }
     
     public void demarrerEvenement(Plugin plugin) {

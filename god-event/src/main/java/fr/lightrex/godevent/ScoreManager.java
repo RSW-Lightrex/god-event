@@ -31,5 +31,9 @@ public class ScoreManager {
         
         return meilleureUUID;
     }; 
+    
+    public void resetScores() {
+        scores.clear();
+    }
     	
 }
