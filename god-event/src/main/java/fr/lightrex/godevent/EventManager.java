@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public class EventManager {
 
@@ -46,6 +47,16 @@ public class EventManager {
          
 
          dieuActuel.appliquerPouvoirs(gagnant);
+    }
+    
+    public void demarrerEvenement(Plugin plugin) {
+        int delaiEnTicks = 6000;
+        
+        Bukkit.broadcastMessage("L'evenement pour devenir un Dieux commence. Minez et tuez pour devenir le meilleur. Vous avez 5 minutes");
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                      terminerEvenement();
+                  }, delaiEnTicks);
     }
 
 }

@@ -20,6 +20,8 @@ public class GodEventPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new KillListener(scoreManager), this);
         
         eventManager = new EventManager(scoreManager);
+        
+        eventManager.demarrerEvenement(this);
     }
 
     @Override
